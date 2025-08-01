@@ -1,0 +1,12 @@
+{
+  "name": "John",
+  "pizza": "Margherita",
+  "toppings": [
+    "Olives"
+  ],
+  "extras": [
+    "Coke"
+  ],
+  "specialRequests": "Make it spicy",
+  "address": "abcd1234"
+} 
