@@ -1,28 +1,12 @@
-"""
-ai_pizza_agent.py
-=================
-CLI pizza‑ordering assistant.
-
-Features
---------
-• Validates choices against menu.json
-• Loops on invalid input
-• Summarises order with GPT‑4 (OpenAI SDK ≥1.0)
-• Saves the final order to final_order.json
-• Uses .env to keep the API key private
-"""
-
 from __future__ import annotations
 import json
 import os
 from pathlib import Path
 
 from dotenv import load_dotenv
-from openai import OpenAI                       # new SDK
+from openai import OpenAI
 
-# --------------------------------------------------------------------------- #
 # 0.  CONFIG & DATA
-# --------------------------------------------------------------------------- #
 BASE_DIR = Path(__file__).resolve().parent
 MENU_FILE = BASE_DIR / "menu.json"
 ORDER_FILE = BASE_DIR / "final_order.json"
@@ -34,10 +18,7 @@ client = OpenAI()                               # api‑key is read automaticall
 with MENU_FILE.open("r", encoding="utf‑8") as f:
     MENU: dict[str, list[str]] = json.load(f)
 
-
-# --------------------------------------------------------------------------- 
 # 1.  HELPER FUNCTIONS
-# --------------------------------------------------------------------------- 
 def ask_valid_input(prompt: str, options: list[str]) -> str:
     opts_lc = [o.lower() for o in options]
     while True:
@@ -100,10 +81,7 @@ def gpt_summary(order: dict) -> str:
     )
     return resp.choices[0].message.content.strip()
 
-
-# --------------------------------------------------------------------------- #
 # 2.  MAIN CONVERSATION LOOP
-# --------------------------------------------------------------------------- #
 def run_cli() -> None:
     print("👋  Welcome to **AI Pizza**!")
     print("--------------------------------------------------")

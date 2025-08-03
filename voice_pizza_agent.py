@@ -1,13 +1,3 @@
-"""
-voice_pizza_agent.py
-====================
-Speak to order pizza!
-
-• Microphone input via speech_recognition (Google Web Speech free tier)
-• Optional text‑to‑speech replies via pyttsx3 (set TTS=True)
-• GPT‑4 summary identical to CLI version
-"""
-
 from __future__ import annotations
 import json
 import os
@@ -24,9 +14,7 @@ except ImportError:
 from dotenv import load_dotenv
 from openai import OpenAI
 
-# --------------------------------------------------------------------------- #
 # CONFIG
-# --------------------------------------------------------------------------- #
 BASE_DIR   = Path(__file__).resolve().parent
 MENU_FILE  = BASE_DIR / "menu.json"
 ORDER_FILE = BASE_DIR / "final_order.json"
@@ -74,7 +62,7 @@ def listen(prompt: str) -> str:
         raise SystemExit
 
 
-# Validation helpers — **same logic** as text version ----------------------- #
+# Validation helpers same logic as text version 
 def normalise(x: str) -> str:
     return x.lower().strip()
 
